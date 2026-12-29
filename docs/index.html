@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Offline-first room booking board for homestays and small hotels · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for rural homestays and small hotels: keep your room calendar on one phone, stop two guests landing in the same room, and share a quote or an availability list on WhatsApp. No account, no server, no sync.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Offline-first room booking board for homestays and small hotels">
+<meta property="og:description" content="Keep the room diary on one phone, never double-book, and share a quote or availability by WhatsApp. Works with no signal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">room booking board</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tourism &amp; hospitality · India + Philippines</div>
+      <h1>Offline-first room booking board for homestays and small hotels</h1>
+      <p class="lede">A paper diary and a WhatsApp group double-book rooms, and a cloud booking system needs a connection you do not always have. This keeps the room calendar on one phone, refuses to put two guests in the same room, and hands you a quote or an availability list to share &mdash; working with the aeroplane mode on.</p>
+      <div class="who">
+        <span class="pill">Homestays and small hotels with 3&ndash;15 rooms in low-connectivity areas</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It is the room diary, kept on a phone. You set up your rooms once. For any booking you enter the room, the guest, the check-in and check-out dates and the nightly rate, and before it saves, the app checks whether that room is already taken on any of those nights. If it is, it <strong>refuses the booking and names the stay it clashes with</strong>, so you cannot double-book by accident.</p>
+        <p>The night a guest checks out is counted as free, so a new guest can check in the same day &mdash; which is exactly how a real hotel day works, and exactly the edge a paper diary gets wrong.</p>
+        <p>From the board you can pick any date range and see which rooms are free, and share that list, or a per-booking quote, straight to WhatsApp, SMS or email. The app writes the message; <strong>you</strong> send it, from your own apps, under your own name.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Rural homestays and small hotels &mdash; three to fifteen rooms &mdash; in India and the Philippines, in places where the internet comes and goes. It is built for a cheap phone held in one hand at the front desk: large buttons, large numbers, no sign-up, and it works offline from top to bottom.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Add your rooms once, by name.</li>
+          <li>For each booking, pick the room, enter the guest, the dates and the rate.</li>
+          <li>The app works out the nights and the total, and checks the room is free. A clash is blocked and the clashing stay is shown.</li>
+          <li>Share the quote with the guest, or share which rooms are free for a date range &mdash; copied or handed to your own chat app.</li>
+          <li>Cancel or edit a booking later; a cancelled stay frees the room and stays on your record and in the export.</li>
+        </ol>
+
+        <h2>A worked example</h2>
+        <p class="note-inline"><strong>Made-up example &mdash; not real data.</strong> Garden Room at &#8377;1,800 a night. A guest books check-in <strong>10 Jan</strong>, check-out <strong>13 Jan</strong>. That is <strong>three nights</strong> (the 10th, 11th and 12th), so the quote is 3 &times; &#8377;1,800 = <strong>&#8377;5,400</strong>. A second guest asking for the same room from <strong>12 Jan</strong> is refused &mdash; the 12th is still taken &mdash; but a guest arriving on <strong>13 Jan</strong>, the morning the first leaves, is accepted.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or start an emulator, then:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/offline-first-room-booking-board.git
+cd offline-first-room-booking-board
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # the clash, date and money rules
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One file on the phone, holding your rooms and bookings, including the guest names and phone numbers you type. That is all. No account, no server, no analytics, and the app makes no network calls at all. Whoever can unlock the phone can read that file, so keep the phone locked.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Double-booking blocked</h3>
+          <p>A room taken on any night of a stay cannot be booked again for those nights. The clash is shown, never hidden.</p>
+        </div>
+        <div class="feat">
+          <h3>Hotel-day nights</h3>
+          <p>The check-out morning is free. Nights are counted on the calendar, so a daylight-saving change can never add or drop a night.</p>
+        </div>
+        <div class="feat">
+          <h3>Exact money</h3>
+          <p>Rate &times; nights in whole paise or centavos &mdash; never a floating-point drift. Typed amounts accept 1,800 or 1,00,000 and refuse a mangled number.</p>
+        </div>
+        <div class="feat">
+          <h3>Quotes you share</h3>
+          <p>A tidy quote for a booking, ready to copy or hand to WhatsApp. The app never sends anything itself.</p>
+        </div>
+        <div class="feat">
+          <h3>Availability at a glance</h3>
+          <p>Pick any date range and see &mdash; or share &mdash; which rooms are free. When none are free it says so plainly.</p>
+        </div>
+        <div class="feat">
+          <h3>Works with no signal</h3>
+          <p>Offline from top to bottom. Nothing to load, nothing to wait for, no account to create.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> There is <strong>no cloud sync and no backend</strong>, and <em>it does not sync across phones</em>. The board lives on one phone. Two phones cannot share one board &mdash; there is no server to sync through &mdash; so if two people each keep a phone, the two boards drift apart and the clash check on one knows nothing of the other. There is <strong>no automatic backup</strong>: if the phone is lost or wiped, the board goes with it. The manual CSV export is the only backup, and you have to remember to take it.</p>
+        <p>The app <strong>never sends a message</strong>. It prepares a quote or an availability list and hands it to your own WhatsApp, Messenger or SMS; you send it, under your own name.</p>
+        <p>It is <strong>not a tax invoice and not an OTA connector</strong>. For a GST room-tax invoice see the Open MSME <em>Hotel Room GST Rate &amp; Tax-Invoice Helper</em>; for a no-show deposit policy, the <em>No-Show Deposit &amp; Policy Collector</em>; for keeping your Booking.com / Airbnb calendars in step, the <em>OTA Calendar Sync Guard</em>. Find them all on the <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME hub</a>.</p>
+        <p><strong>Guest data &amp; the law.</strong> Guest names and phone numbers stay on the phone and go nowhere. India&rsquo;s Digital Personal Data Protection Act is <em>not yet in force</em> &mdash; its main duties begin in May 2027 &mdash; so treat the app&rsquo;s privacy posture as getting ready for that, not as meeting a duty that already applies. The Philippines&rsquo; Data Privacy Act already requires you to protect guest data; keeping it on one offline device helps, but the responsibility for the data is yours.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
